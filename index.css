@@ -1,63 +1,159 @@
-  /*Cabeça*/
+/* === BASE === */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
-header {
-    background-color: #ff520f; 
-    margin: 0;
-    width: 100%;
+
+body {
+    background-color: #f6f6f8;
+    color: #222;
 }
 
+/* === CABEÇALHO === */
+.topo {
+    background-color: #ff520f;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
 
-/* MAIN */
+.topo-conteudo {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 24px;
+}
 
+.logo-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logo-header img {
+    height: 58px;
+    width: 58px;
+    object-fit: contain;
+}
+
+.logo-header h1 {
+    font-size: 36px;
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+.busca-wrapper {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.busca-wrapper input {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.busca-wrapper input:focus {
+    border-color: #222;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 6px 16px 6px 6px;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.perfil-header:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+}
+
+.perfil-header img {
+    width: 44px;
+    height: 44px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.perfil-header span {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* === MAIN === */
 main {
     width: 95%;
     max-width: 1500px;
-    margin: 30px auto;
+    margin: 32px auto;
 }
 
-/* CATEGORIAS */
-
+/* === CATEGORIAS === */
 .categorias {
-    margin-bottom: 40px;
+    margin-bottom: 36px;
 }
 
 .categorias h2,
 .produtos h2 {
-    font-size: 25px;
-    margin-bottom: 20px;
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: #1f1f1f;
 }
 
 .categorias-botoes {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .categorias-botoes button {
-    background-color: white;
-    border: 2px solid #ff520f;
+    background-color: #fff;
+    border: 1.5px solid #ff520f;
     color: #ff520f;
-    padding: 10px 22px;
-    border-radius: 12px;
-    font-size: 15px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.2s;
 }
 
-.categorias-botoes button:hover,
-.categorias-botoes button:first-child {
+.categorias-botoes button:hover {
     background-color: #ff520f;
-    color: white;
+    color: #fff;
+    transform: translateY(-1px);
 }
 
-/* PRODUTOS */
-
+/* === PRODUTOS === */
 .produtos-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -65,59 +161,61 @@ main {
 }
 
 .produto {
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 15px;
-    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #e6e6ea;
+    border-radius: 16px;
+    padding: 16px;
     text-align: center;
-    transition: 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
     display: flex;
     flex-direction: column;
     height: 100%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.produto img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.produto h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 12px 0;
+    color: #222;
 }
 
 .preco {
     color: #ff520f;
     font-size: 22px;
-    font-weight: bold;
-    margin-top: auto;      /* empurra o preço e o botão juntos para o fundo */
-    margin-bottom: 15px;
+    font-weight: 700;
+    margin-top: auto;
+    margin-bottom: 14px;
 }
 
 .produto a {
     display: block;
     background-color: #ff520f;
-    color: white;
-    padding: 10px;
+    color: #fff;
+    padding: 11px;
     border-radius: 10px;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    transition: background-color 0.2s;
 }
-
-.produto:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px #0002;
-}
-
-.produto img {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-}
-
-.produto h3 {
-    font-size: 16px;
-    margin: 12px 0;
-}
-
-
 
 .produto a:hover {
     background-color: #df3e05;
 }
 
-/* RESPONSIVIDADE */
-
+/* === RESPONSIVIDADE === */
 @media (max-width: 900px) {
     .produtos-container {
         grid-template-columns: repeat(3, 1fr);
@@ -125,9 +223,27 @@ main {
 }
 
 @media (max-width: 600px) {
+    body {
+        padding-bottom: 84px;
+    }
+
+    .topo-conteudo {
+        padding: 12px 14px;
+        gap: 0;
+    }
+
+    .logo-header,
+    .perfil-header {
+        display: none !important;
+    }
+
     .produtos-container {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: 12px;
+    }
+
+    .produto {
+        padding: 12px;
     }
 
     .produto img {
@@ -139,19 +255,19 @@ main {
     }
 
     .categorias-botoes button {
-        padding: 8px 13px;
+        padding: 7px 14px;
         font-size: 13px;
     }
 }
 
-
-/* RODAPÉ */
+/* === RODAPÉ === */
 .rodape {
-    background-color: #222;
-    color: white;
-    padding: 45px 6% 20px;
-    margin-top: 50px;
+    background-color: #1e1e20;
+    color: #fff;
+    padding: 48px 6% 24px;
+    margin-top: 60px;
 }
+
 .rodape-logo {
     display: flex;
     align-items: center;
@@ -159,8 +275,8 @@ main {
 }
 
 .rodape-logo img {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -168,6 +284,7 @@ main {
 .rodape-logo h2 {
     margin: 0;
 }
+
 .rodape-conteudo {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -185,13 +302,13 @@ main {
 .rodape-coluna h2 {
     color: #ff520f;
     font-size: 30px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .rodape-coluna h3 {
     color: #ff520f;
-    font-size: 19px;
-    margin-bottom: 5px;
+    font-size: 18px;
+    margin-bottom: 4px;
 }
 
 .rodape-coluna p {
@@ -199,6 +316,7 @@ main {
     font-size: 14px;
     line-height: 1.7;
 }
+
 .rede-social {
     display: flex;
     align-items: center;
@@ -211,11 +329,12 @@ main {
     fill: currentColor;
     flex-shrink: 0;
 }
+
 .rodape-coluna a {
     color: #ccc;
     text-decoration: none;
     font-size: 14px;
-    transition: 0.2s;
+    transition: color 0.2s, transform 0.2s;
 }
 
 .rodape-coluna a:hover {
@@ -224,8 +343,8 @@ main {
 }
 
 .rodape-final {
-    border-top: 1px solid #444;
-    margin-top: 35px;
+    border-top: 1px solid #3a3a3d;
+    margin-top: 36px;
     padding-top: 20px;
     display: flex;
     justify-content: space-between;
@@ -233,9 +352,11 @@ main {
     gap: 10px;
     color: #aaa;
     font-size: 12px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* RESPONSIVIDADE */
 @media (max-width: 800px) {
     .rodape-conteudo {
         grid-template-columns: repeat(2, 1fr);
@@ -245,7 +366,7 @@ main {
 @media (max-width: 500px) {
     .rodape-conteudo {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 28px;
     }
 
     .rodape-final {
@@ -254,30 +375,19 @@ main {
     }
 }
 
-
-/*perfil em telas menores*/
+/* === BARRA INFERIOR MOBILE === */
 .barra-inferior-mobile {
     display: none;
 }
 
 @media (max-width: 600px) {
-    body {
-        padding-bottom: 76px;
-    }
-    @media (max-width: 600px) {
-    .logo-header,
-    .perfil-header {
-        display: none !important;
-    }
-}
-
     .barra-inferior-mobile {
         display: flex;
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        height: 80px;
+        height: 76px;
         background-color: #ffffff;
         border-top: 1px solid #e0e0e0;
         box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
@@ -304,17 +414,17 @@ main {
     }
 
     .item-barra-mobile svg {
-        width: 40px;
-        height: 40px;
+        width: 30px;
+        height: 30px;
         fill: currentColor;
     }
 
     .foto-barra-mobile {
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         object-fit: cover;
-        border: 1.5px solid #ff520f;
+        border: 2px solid #ff520f;
     }
 
     .item-barra-mobile:hover,
@@ -323,8 +433,7 @@ main {
     }
 }
 
-/*Outros*/
-/* TELA DE CARREGAMENTO */
+/* === TELA DE CARREGAMENTO === */
 #tela-carregamento {
     position: fixed;
     inset: 0;
@@ -347,7 +456,7 @@ main {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    color: white;
+    color: #fff;
 }
 
 .loader-conteudo img {
@@ -365,7 +474,7 @@ main {
     width: 36px;
     height: 36px;
     border: 4px solid rgba(255, 255, 255, 0.35);
-    border-top-color: white;
+    border-top-color: #fff;
     border-radius: 50%;
     animation: girar 0.8s linear infinite;
 }
@@ -376,11 +485,12 @@ main {
     }
 }
 
-/* MODAL DE LOGIN / CADASTRO / PERFIL */
- .modal-overlay {
+/* === MODAL DE LOGIN / CADASTRO / PERFIL === */
+.modal-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -399,11 +509,11 @@ main {
 .modal-caixa {
     background: #fff;
     width: 100%;
-    max-width: 400px;
-    border-radius: 18px;
-    padding: 24px;
+    max-width: 410px;
+    border-radius: 20px;
+    padding: 26px 24px;
     position: relative;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
 }
 
 .modal-fechar {
@@ -415,7 +525,7 @@ main {
     font-size: 28px;
     line-height: 1;
     cursor: pointer;
-    color: #555;
+    color: #666;
 }
 
 .modal-fechar:hover {
@@ -434,10 +544,11 @@ main {
     padding: 10px;
     border: 2px solid #eee;
     background: #f7f7f7;
-    border-radius: 10px;
+    border-radius: 12px;
     font-weight: 600;
     cursor: pointer;
     color: #444;
+    transition: all 0.2s;
 }
 
 .aba-auth.ativa {
@@ -466,11 +577,12 @@ main {
 }
 
 .form-auth input {
-    padding: 10px 12px;
-    border: 1.5px solid #ccc;
+    padding: 11px 13px;
+    border: 1.5px solid #d4d4d8;
     border-radius: 10px;
     font-size: 15px;
     outline: none;
+    transition: border-color 0.2s;
 }
 
 .form-auth input:focus {
@@ -483,19 +595,72 @@ main {
 }
 
 .btn-auth-principal {
-    margin-top: 6px;
+    margin-top: 4px;
     background: #ff520f;
-    color: white;
+    color: #fff;
     border: none;
     padding: 12px;
     border-radius: 10px;
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 .btn-auth-principal:hover {
     background: #df3e05;
+}
+
+.btn-auth-principal:disabled,
+.btn-google:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.divisor-auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 14px;
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.divisor-auth::before,
+.divisor-auth::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e2e6;
+}
+
+.btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: #222;
+    border: 1.5px solid #d4d4d8;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-google svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.btn-google:hover {
+    background: #f7f7f9;
+    border-color: #aaa;
 }
 
 .msg-auth {
@@ -516,8 +681,8 @@ main {
 }
 
 .perfil-topo-modal img {
-    width: 84px;
-    height: 84px;
+    width: 88px;
+    height: 88px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #ff520f;
@@ -541,6 +706,7 @@ main {
     border-radius: 10px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 .btn-sair:hover {

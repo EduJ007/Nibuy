@@ -4,6 +4,8 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
   signOut,
   onAuthStateChanged,
   updateProfile
@@ -41,6 +43,7 @@ if (!ehAmbienteLocal) {
 
 const auth = getAuth(app);
 const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
 
 // Elementos do cabeçalho, barra mobile e modal
 const blocoUsuario = document.querySelector(".perfil-header");
@@ -58,6 +61,7 @@ const abasAuth = document.querySelectorAll(".aba-auth");
 const formLogin = document.getElementById("form-login");
 const formCadastro = document.getElementById("form-cadastro");
 const msgAuth = document.getElementById("msg-auth");
+const btnGoogleAuth = document.getElementById("btn-google-auth");
 
 const formEditarPerfil = document.getElementById("form-editar-perfil");
 const inputEditarNome = document.getElementById("editar-nome");
@@ -166,6 +170,7 @@ onAuthStateChanged(auth, async (user) => {
         {
           nome,
           email: user.email,
+          fotoUrl: user.photoURL || "",
           criadoEm: Date.now()
         },
         { merge: true }
@@ -178,7 +183,52 @@ onAuthStateChanged(auth, async (user) => {
   atualizarTelaUsuario(nome, foto);
 });
 
-// Cadastro
+// Entrar ou Cadastrar com Google
+if (btnGoogleAuth) {
+  btnGoogleAuth.addEventListener("click", async () => {
+    if (msgAuth) msgAuth.textContent = "";
+    btnGoogleAuth.disabled = true;
+
+    try {
+      const resultado = await signInWithPopup(auth, googleProvider);
+      const user = resultado.user;
+
+      const ref = doc(db, "usuarios", user.uid);
+      const snap = await getDoc(ref);
+
+      if (!snap.exists()) {
+        await setDoc(ref, {
+          nome: user.displayName || user.email,
+          email: user.email,
+          fotoUrl: user.photoURL || "",
+          criadoEm: Date.now()
+        });
+      }
+
+      const dadosSalvos = snap.exists() ? snap.data() : {};
+      atualizarTelaUsuario(
+        dadosSalvos.nome || user.displayName || user.email,
+        dadosSalvos.fotoUrl || user.photoURL || FOTO_PADRAO
+      );
+      fecharModal();
+    } catch (erro) {
+      if (msgAuth) {
+        if (erro.code === "auth/popup-closed-by-user") {
+          msgAuth.textContent = "Janela do Google fechada antes de concluir.";
+        } else if (erro.code === "auth/unauthorized-domain") {
+          msgAuth.textContent = "Adicione este domínio em Domínios autorizados no Firebase.";
+        } else {
+          msgAuth.textContent = "Não foi possível entrar com o Google.";
+        }
+      }
+      console.error("Erro no login com Google:", erro);
+    } finally {
+      btnGoogleAuth.disabled = false;
+    }
+  });
+}
+
+// Cadastro com E-mail e Senha
 if (formCadastro) {
   formCadastro.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -227,7 +277,7 @@ if (formCadastro) {
   });
 }
 
-// Login
+// Login com E-mail e Senha
 if (formLogin) {
   formLogin.addEventListener("submit", async (e) => {
     e.preventDefault();

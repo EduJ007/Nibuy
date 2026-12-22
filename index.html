@@ -22,31 +22,31 @@
 </div>
 
 <!-- Cabeça do Site -->
-<header style="background-color: #ff520f; margin: 0; width: 100%;">
-   <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; padding: 15px 24px; width: 100%; box-sizing: border-box;">
+<header class="topo">
+   <div class="topo-conteudo">
 
       <!-- Logo na esquerda -->
-      <div class="logo-header" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-         <img style="height: 70px; width: 70px; flex-shrink: 0;" src="imagens/nibuy-branco.png" alt="logo">
-         <h1 style="font-size: 40px; color: white; font-weight: bold; margin: 0;">𝙉𝙞𝙗𝙪𝙮</h1>
-      </div>
+      <a href="index.html" class="logo-header">
+         <img src="imagens/nibuy-branco.png" alt="Logo Nibuy">
+         <h1>𝙉𝙞𝙗𝙪𝙮</h1>
+      </a>
 
       <!-- Barra de busca ocupando o meio -->
-      <label for="buscar" style="flex: 1; min-width: 0;">
+      <label for="buscar" class="busca-wrapper">
          <input
             type="search"
             id="buscar"
             name="Buscar"
-            placeholder="Buscar..."
-            style="width: 100%; box-sizing: border-box; padding: 10px 15px; font-size: 20px; font-weight: bold; border-radius: 15px; border: 2px solid black;"
+            placeholder="Buscar produtos, categorias..."
          >
       </label>
 
       <!-- Perfil na direita -->
-      <div class="perfil-header" style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer;">
-         <img style="width: 50px; height: 50px; border: 2px solid black; border-radius: 50%; object-fit: cover; flex-shrink: 0;" src="imagens/perfil.png" alt="perfil">
-         <span style="color: white; font-size: 20px; font-weight: bold; white-space: nowrap;">Seu Usuário</span>
-      </div>
+      <button type="button" class="perfil-header">
+         <img src="imagens/perfil.png" alt="Foto de perfil">
+         <span>Seu Usuário</span>
+      </button>
+
    </div>
 </header>
 
@@ -74,93 +74,9 @@
    </section>
 
    <!-- Produtos -->
-   <section class="produtos">
+   <section class="produtos" id="produtos">
       <h2>Todos os produtos</h2>
-      <div class="produtos-container">
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 49,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 79,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 99,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-
-         <article class="produto">
-            <img src="imagens/em-teste.jpeg" alt="Produto">
-            <h3>Nome do produto</h3>
-            <p class="preco">R$ 29,90</p>
-            <a href="#">Ver produto</a>
-         </article>
-      </div>
+      <div class="produtos-container"></div>
    </section>
 </main>
 
@@ -286,6 +202,21 @@
             </label>
             <button type="submit" class="btn-auth-principal">Criar conta</button>
          </form>
+
+         <!-- Divisória e botão Google (funciona tanto para entrar quanto cadastrar) -->
+         <div class="divisor-auth">
+            <span>ou</span>
+         </div>
+
+         <button type="button" id="btn-google-auth" class="btn-google">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path fill="#4285F4" d="M23.49 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.44a5.51 5.51 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.83Z"/>
+               <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24Z"/>
+               <path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.38-2.29V6.61H1.28A12 12 0 0 0 0 12c0 1.93.46 3.76 1.28 5.39l4-3.1Z"/>
+               <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1c.95-2.84 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            Continuar com Google
+         </button>
 
          <p id="msg-auth" class="msg-auth" role="alert"></p>
       </div>
