@@ -377,15 +377,19 @@ main {
 }
 
 /* MODAL DE LOGIN / CADASTRO / PERFIL */
-.modal-overlay {
+ .modal-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
     z-index: 2000;
+}
+
+.modal-overlay.aberto {
+    display: flex;
 }
 
 .modal-overlay[hidden] {
