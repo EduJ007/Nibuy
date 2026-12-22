@@ -152,7 +152,22 @@ main {
     padding: 45px 6% 20px;
     margin-top: 50px;
 }
+.rodape-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
+.rodape-logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.rodape-logo h2 {
+    margin: 0;
+}
 .rodape-conteudo {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
