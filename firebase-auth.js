@@ -6,6 +6,7 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged,
   updateProfile
@@ -62,6 +63,7 @@ const formLogin = document.getElementById("form-login");
 const formCadastro = document.getElementById("form-cadastro");
 const msgAuth = document.getElementById("msg-auth");
 const btnGoogleAuth = document.getElementById("btn-google-auth");
+const btnEsqueciSenha = document.getElementById("btn-esqueci-senha");
 
 const formEditarPerfil = document.getElementById("form-editar-perfil");
 const inputEditarNome = document.getElementById("editar-nome");
@@ -74,6 +76,15 @@ const FOTO_PADRAO = "imagens/perfil.png";
 
 let usuarioAtual = null;
 let nomePerfilAtual = "Seu Usuário";
+
+function definirMensagemAuth(texto, tipo = "erro") {
+  if (!msgAuth) return;
+  msgAuth.textContent = texto;
+  msgAuth.classList.remove("sucesso", "erro");
+  if (texto) {
+    msgAuth.classList.add(tipo === "sucesso" ? "sucesso" : "erro");
+  }
+}
 
 function atualizarTelaUsuario(nome, foto) {
   const texto = nome && nome.trim() ? nome.trim() : "Seu Usuário";
@@ -89,7 +100,7 @@ function atualizarTelaUsuario(nome, foto) {
 
 function abrirModalPerfil() {
   if (!modalAuth) return;
-  if (msgAuth) msgAuth.textContent = "";
+  definirMensagemAuth("");
 
   if (usuarioAtual) {
     if (areaAuthForms) areaAuthForms.hidden = true;
@@ -136,7 +147,7 @@ abasAuth.forEach((aba) => {
   aba.addEventListener("click", () => {
     abasAuth.forEach((b) => b.classList.remove("ativa"));
     aba.classList.add("ativa");
-    if (msgAuth) msgAuth.textContent = "";
+    definirMensagemAuth("");
 
     const ehLogin = aba.dataset.aba === "login";
     if (formLogin) formLogin.hidden = !ehLogin;
@@ -183,10 +194,46 @@ onAuthStateChanged(auth, async (user) => {
   atualizarTelaUsuario(nome, foto);
 });
 
+// Redefinir senha por e-mail
+if (btnEsqueciSenha) {
+  btnEsqueciSenha.addEventListener("click", async () => {
+    definirMensagemAuth("");
+    const campoEmail = document.getElementById("login-email");
+    const email = campoEmail ? campoEmail.value.trim() : "";
+
+    if (!email) {
+      definirMensagemAuth("Digite o seu e-mail no campo acima para redefinir a senha.", "erro");
+      if (campoEmail) campoEmail.focus();
+      return;
+    }
+
+    btnEsqueciSenha.disabled = true;
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      definirMensagemAuth(
+        "Enviámos um link de redefinição para o seu e-mail. Verifique também o spam.",
+        "sucesso"
+      );
+    } catch (erro) {
+      if (erro.code === "auth/invalid-email") {
+        definirMensagemAuth("Digite um e-mail válido.", "erro");
+      } else if (erro.code === "auth/user-not-found") {
+        definirMensagemAuth("Não encontrámos nenhuma conta com esse e-mail.", "erro");
+      } else {
+        definirMensagemAuth("Não foi possível enviar o e-mail de redefinição.", "erro");
+      }
+      console.error("Erro ao redefinir senha:", erro);
+    } finally {
+      btnEsqueciSenha.disabled = false;
+    }
+  });
+}
+
 // Entrar ou Cadastrar com Google
 if (btnGoogleAuth) {
   btnGoogleAuth.addEventListener("click", async () => {
-    if (msgAuth) msgAuth.textContent = "";
+    definirMensagemAuth("");
     btnGoogleAuth.disabled = true;
 
     try {
@@ -212,14 +259,12 @@ if (btnGoogleAuth) {
       );
       fecharModal();
     } catch (erro) {
-      if (msgAuth) {
-        if (erro.code === "auth/popup-closed-by-user") {
-          msgAuth.textContent = "Janela do Google fechada antes de concluir.";
-        } else if (erro.code === "auth/unauthorized-domain") {
-          msgAuth.textContent = "Adicione este domínio em Domínios autorizados no Firebase.";
-        } else {
-          msgAuth.textContent = "Não foi possível entrar com o Google.";
-        }
+      if (erro.code === "auth/popup-closed-by-user") {
+        definirMensagemAuth("Janela do Google fechada antes de concluir.", "erro");
+      } else if (erro.code === "auth/unauthorized-domain") {
+        definirMensagemAuth("Adicione este domínio em Domínios autorizados no Firebase.", "erro");
+      } else {
+        definirMensagemAuth("Não foi possível entrar com o Google.", "erro");
       }
       console.error("Erro no login com Google:", erro);
     } finally {
@@ -232,7 +277,7 @@ if (btnGoogleAuth) {
 if (formCadastro) {
   formCadastro.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (msgAuth) msgAuth.textContent = "";
+    definirMensagemAuth("");
 
     const botaoSubmit = formCadastro.querySelector("button[type='submit']");
     const nome = document.getElementById("cadastro-nome").value.trim();
@@ -240,7 +285,7 @@ if (formCadastro) {
     const senha = document.getElementById("cadastro-senha").value;
 
     if (!nome || !email || !senha) {
-      if (msgAuth) msgAuth.textContent = "Preencha todos os campos.";
+      definirMensagemAuth("Preencha todos os campos.", "erro");
       return;
     }
 
@@ -259,16 +304,14 @@ if (formCadastro) {
       atualizarTelaUsuario(nome, FOTO_PADRAO);
       fecharModal();
     } catch (erro) {
-      if (msgAuth) {
-        if (erro.code === "auth/email-already-in-use") {
-          msgAuth.textContent = "Esse e-mail já está cadastrado.";
-        } else if (erro.code === "auth/weak-password") {
-          msgAuth.textContent = "A senha precisa ter pelo menos 6 caracteres.";
-        } else if (erro.code === "auth/invalid-email") {
-          msgAuth.textContent = "Digite um e-mail válido.";
-        } else {
-          msgAuth.textContent = "Não foi possível criar a conta.";
-        }
+      if (erro.code === "auth/email-already-in-use") {
+        definirMensagemAuth("Esse e-mail já está cadastrado.", "erro");
+      } else if (erro.code === "auth/weak-password") {
+        definirMensagemAuth("A senha precisa ter pelo menos 6 caracteres.", "erro");
+      } else if (erro.code === "auth/invalid-email") {
+        definirMensagemAuth("Digite um e-mail válido.", "erro");
+      } else {
+        definirMensagemAuth("Não foi possível criar a conta.", "erro");
       }
       console.error("Erro no cadastro:", erro);
     } finally {
@@ -281,7 +324,7 @@ if (formCadastro) {
 if (formLogin) {
   formLogin.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (msgAuth) msgAuth.textContent = "";
+    definirMensagemAuth("");
 
     const botaoSubmit = formLogin.querySelector("button[type='submit']");
     const email = document.getElementById("login-email").value.trim();
@@ -294,9 +337,7 @@ if (formLogin) {
       formLogin.reset();
       fecharModal();
     } catch (erro) {
-      if (msgAuth) {
-        msgAuth.textContent = "E-mail ou senha inválidos.";
-      }
+      definirMensagemAuth("E-mail ou senha inválidos.", "erro");
       console.error("Erro no login:", erro);
     } finally {
       if (botaoSubmit) botaoSubmit.disabled = false;

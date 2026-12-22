@@ -594,6 +594,27 @@ main {
     color: #777;
 }
 
+.btn-link-auth {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff520f;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-link-auth:hover {
+    color: #df3e05;
+}
+
+.btn-link-auth:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .btn-auth-principal {
     margin-top: 4px;
     background: #ff520f;
@@ -670,6 +691,10 @@ main {
     text-align: center;
     color: #c62828;
     min-height: 18px;
+}
+
+.msg-auth.sucesso {
+    color: #1e7e34;
 }
 
 .perfil-topo-modal {
