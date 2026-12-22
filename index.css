@@ -387,7 +387,7 @@ main {
         bottom: 0;
         left: 0;
         right: 0;
-        height: 76px;
+        height: 90px;
         background-color: #ffffff;
         border-top: 1px solid #e0e0e0;
         box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
@@ -408,20 +408,20 @@ main {
         gap: 3px;
         color: #444;
         text-decoration: none;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
     }
 
     .item-barra-mobile svg {
-        width: 30px;
-        height: 30px;
+        width: 40px;
+        height: 40px;
         fill: currentColor;
     }
 
     .foto-barra-mobile {
-        width: 32px;
-        height: 32px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         object-fit: cover;
         border: 2px solid #ff520f;
